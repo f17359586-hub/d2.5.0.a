@@ -1,0 +1,9 @@
+plugins { id 'com.android.application' version '8.5.2' }
+android {
+  namespace 'ir.barcode.billiard'
+  compileSdk 34
+  defaultConfig { applicationId 'ir.barcode.billiard'; minSdk 26; targetSdk 34; versionCode 1; versionName '2.5.0' }
+  signingConfigs { app { storeFile file('ks.p12'); storeType 'pkcs12'; storePassword 'billiard123'; keyAlias 'app'; keyPassword 'billiard123' } }
+  buildTypes { release { signingConfig signingConfigs.app; minifyEnabled false } }
+}
+dependencies { implementation 'androidx.webkit:webkit:1.11.0' }
